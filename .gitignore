@@ -7,3 +7,6 @@ token.json
 output/
 __pycache__/
 .venv/
+
+# Built skill package
+dist/
