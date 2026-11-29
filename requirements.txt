@@ -1,0 +1,6 @@
+anthropic>=0.80
+pydantic>=2
+python-dotenv>=1
+google-api-python-client>=2
+google-auth>=2
+google-auth-oauthlib>=1

@@ -1,0 +1,9 @@
+# Secrets - never upload these
+.env
+credentials.json
+token.json
+
+# Generated
+output/
+__pycache__/
+.venv/
