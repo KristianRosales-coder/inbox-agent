@@ -16,6 +16,12 @@ A helper script handles Gmail. **You** do the reading, classifying and writing.
 - Never promise prices, dates or commitments in a draft. Offer a call or ask a question instead.
 - Don't paste full email bodies back to the user. Summaries are enough.
 
+## What this skill accesses
+- **Network:** Google's official Gmail API and Google sign-in only (`gmail.googleapis.com`, `oauth2.googleapis.com`, `accounts.google.com`), through the `google-api-python-client` library. No other servers. Nothing is sent to the skill author.
+- **Files it reads/writes:** the user's own Google OAuth files in `~/.inbox-triage/` (`credentials.json`, which the user creates, and `token.json`, saved after sign-in). Set the `INBOX_TRIAGE_DIR` environment variable to use a different folder. Leads are appended to a CSV in the current working directory.
+- **Gmail permissions:** `gmail.modify` (read mail, add a label) and `gmail.compose` (create drafts). The script contains no code to send, delete or archive email.
+- No credentials or secrets are included in this skill.
+
 ## Requirements (one-time setup)
 - Python 3.9+
 - Packages: `pip install google-api-python-client google-auth-oauthlib`

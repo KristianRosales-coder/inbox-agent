@@ -19,6 +19,7 @@ import base64
 import csv
 import html
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -26,7 +27,7 @@ from email.mime.text import MIMEText
 from email.utils import parseaddr
 from pathlib import Path
 
-CONFIG_DIR = Path.home() / ".inbox-triage"
+CONFIG_DIR = Path(os.environ.get("INBOX_TRIAGE_DIR") or Path.home() / ".inbox-triage").expanduser()
 CREDS_PATH = CONFIG_DIR / "credentials.json"
 TOKEN_PATH = CONFIG_DIR / "token.json"
 SCOPES = [
